@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="maomao">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaoDrop 🌿</title>
+  <link id="faviconLink" rel="icon" type="image/png" href="/static/chars/maomao_1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+  </div>
+
+  <div id="sparkleLayer" class="sparkle-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Clean Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="/static/chars/maomao_1.png" alt="Maomao" class="brand-avatar" id="brandAvatar" title="Clique pra trocar a pose :3" />
+        <div class="brand-text">
+          <h1>MaoDrop</h1>
+          <div class="greeting-row">
+            <span id="personalGreeting" class="brand-sub">Boticário de Mídias 🌿</span>
+            <button id="btnQuickNickname" class="icon-mini-btn" title="Mudar apelido" aria-label="Mudar apelido">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="downloader" role="tab">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Baixar
+        </button>
+        <button class="tab-btn" data-tab="converter" role="tab">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>
+          </svg>
+          Vídeo → GIF
+        </button>
+        <button class="tab-btn" data-tab="history" role="tab">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          Config
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <!-- Character Theme Switcher: Maomao (Main), Ina'nis, Yuno, Nangong -->
+        <div class="theme-switcher" title="Trocar tema">
+          <button class="theme-avatar-btn active" data-theme-pick="maomao" title="Maomao (Verde)">
+            <img src="/static/chars/maomao_1.png" alt="Maomao" />
+          </button>
+          <button class="theme-avatar-btn" data-theme-pick="ina" title="Ninomae Ina'nis (Roxo)">
+            <img src="/static/chars/ina_angel.png" alt="Ina'nis" class="sticker-thumb" />
+          </button>
+          <button class="theme-avatar-btn" data-theme-pick="yuno" title="Yuno (Rosa)">
+            <img src="/static/chars/yuno.png" alt="Yuno" />
+          </button>
+          <button class="theme-avatar-btn" data-theme-pick="nangong" title="Nangong (Menta)">
+            <img src="/static/chars/nangong.png" alt="Nangong" class="sticker-thumb" />
+          </button>
+        </div>
+
+        <button id="btnOpenMainFolder" class="btn btn-soft btn-sm" title="Abrir pasta de downloads">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          Pasta
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: DOWNLOADER (CLEAN & MINIMAL) -->
+      <section id="tab-downloader" class="tab-panel active">
+        <div class="card hero-card">
+          <div class="input-top-row">
+            <h2 id="heroHeading">Baixar mídia</h2>
+            <div class="input-quick-actions">
+              <button id="btnPasteUrl" class="btn btn-soft btn-sm">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                </svg>
+                Colar
+              </button>
+              <button id="btnClearUrl" class="btn btn-ghost btn-sm">Limpar</button>
+            </div>
+          </div>
+
+          <textarea
+            id="urlInput"
+            class="url-textarea"
+            rows="2"
+            placeholder="Cole um ou mais links (Twitter/X, Facebook, Instagram, YouTube, TikTok, fotos, GIFs...)"
+          ></textarea>
+
+          <div class="options-bar">
+            <div class="options-left">
+              <select id="modeSelect" class="select select-compact" aria-label="Formato">
+                <option value="media" selected>Vídeo / Foto / GIF</option>
+                <option value="gif">Salvar vídeo como GIF</option>
+                <option value="audio">Só áudio (MP3)</option>
+              </select>
+
+              <select id="qualitySelect" class="select select-compact" aria-label="Qualidade">
+                <option value="best">Melhor</option>
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+              </select>
+            </div>
+
+            <button id="btnDownload" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Baixar
+            </button>
+          </div>
+        </div>
+
+        <!-- Downloads Queue -->
+        <div id="jobsSectionHeader" class="section-header hidden">
+          <h3>Downloads</h3>
+          <span id="activeCountBadge" class="badge muted-badge">0</span>
+        </div>
+        <div id="jobsContainer" class="jobs-grid">
+          <div class="empty-state">
+            <img src="/static/chars/maomao_2.png" alt="" class="empty-avatar" id="emptyArtImg" />
+            <p id="emptyDownloadText">Cole um link acima e clique em <strong>Baixar</strong> :3</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: VIDEO TO GIF CONVERTER (CLEAN) -->
+      <section id="tab-converter" class="tab-panel">
+        <div class="converter-layout">
+          <!-- Left: Video Input & Preview -->
+          <div class="card">
+            <div class="input-top-row">
+              <h2>Vídeo</h2>
+              <button id="btnChangeVideo" class="btn btn-ghost btn-sm hidden">Trocar</button>
+            </div>
+
+            <div id="dropzone" class="dropzone">
+              <input type="file" id="videoFileInput" accept="video/*,.mkv,.mov,.avi,.webm,.mp4" hidden />
+              <img src="/static/chars/maomao_3.png" alt="" class="dropzone-avatar" id="dropzoneArtImg" />
+              <p class="dropzone-title">Arraste um vídeo aqui</p>
+              <button type="button" id="btnSelectVideo" class="btn btn-soft btn-sm">Escolher arquivo</button>
+            </div>
+
+            <div id="videoStage" class="video-stage hidden">
+              <video id="videoPreview" controls playsinline></video>
+              <div id="videoMetaBar" class="meta-bar"></div>
+
+              <div class="trim-box">
+                <div class="trim-header">
+                  <span>Recorte (segundos)</span>
+                  <button type="button" id="btnPreviewClip" class="btn btn-soft btn-xs">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Ver trecho
+                  </button>
+                </div>
+                <div class="trim-grid">
+                  <div class="field">
+                    <label for="trimStart">Início</label>
+                    <div class="input-with-btn">
+                      <input type="number" id="trimStart" class="input" min="0" step="0.1" value="0" />
+                      <button type="button" id="btnSetStartNow" class="btn btn-soft btn-xs">Atual</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="trimEnd">Fim</label>
+                    <div class="input-with-btn">
+                      <input type="number" id="trimEnd" class="input" min="0" step="0.1" value="5" />
+                      <button type="button" id="btnSetEndNow" class="btn btn-soft btn-xs">Atual</button>
+                    </div>
+                  </div>
+                </div>
+                <p id="clipDurationHint" class="muted small-hint"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Simplified GIF Controls -->
+          <div class="card">
+            <div class="input-top-row">
+              <h2>GIF</h2>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="gifWidth">Tamanho</label>
+                <select id="gifWidth" class="select">
+                  <option value="320">320px (Leve)</option>
+                  <option value="480" selected>480px (Padrão)</option>
+                  <option value="640">640px (HD)</option>
+                  <option value="720">720px</option>
+                  <option value="0">Original</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="gifFps">FPS</label>
+                <select id="gifFps" class="select">
+                  <option value="12">12 FPS</option>
+                  <option value="15" selected>15 FPS</option>
+                  <option value="20">20 FPS</option>
+                  <option value="24">24 FPS</option>
+                </select>
+              </div>
+            </div>
+
+            <details class="advanced-box mt-12">
+              <summary>Mais opções</summary>
+              <div class="form-grid mt-12">
+                <div class="field">
+                  <label for="gifQuality">Cores</label>
+                  <select id="gifQuality" class="select">
+                    <option value="high" selected>Alta (256)</option>
+                    <option value="medium">Média (128)</option>
+                    <option value="compact">Leve (64)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="gifSpeed">Velocidade</label>
+                  <select id="gifSpeed" class="select">
+                    <option value="0.5">0.5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="gifMode">Efeito</label>
+                  <select id="gifMode" class="select">
+                    <option value="normal" selected>Normal</option>
+                    <option value="reverse">Reverso</option>
+                    <option value="boomerang">Boomerang</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="gifLoop">Loop</label>
+                  <select id="gifLoop" class="select">
+                    <option value="0" selected>Infinito</option>
+                    <option value="-1">1 vez</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field mt-12">
+                <label for="gifOutputName">Nome do arquivo</label>
+                <input type="text" id="gifOutputName" class="input" placeholder="Opcional" />
+              </div>
+            </details>
+
+            <button id="btnConvertGif" class="btn btn-primary btn-lg btn-full mt-16" disabled>
+              Criar GIF
+            </button>
+
+            <div id="gifProgressWrap" class="progress-wrap hidden mt-12">
+              <div class="progress-bar"><div id="gifProgressBar" class="progress-fill"></div></div>
+              <p id="gifProgressText" class="muted small-hint"></p>
+            </div>
+
+            <div id="gifResultBox" class="gif-result hidden mt-16">
+              <div class="gif-result-head">
+                <strong>Pronto!</strong>
+                <span id="gifResultStats" class="badge success-badge"></span>
+              </div>
+              <div class="gif-preview-frame">
+                <img id="gifResultImg" alt="GIF gerado" />
+              </div>
+              <div class="gif-result-actions">
+                <button id="btnOpenGifFolder" class="btn btn-soft btn-sm">Abrir pasta</button>
+                <a id="btnDownloadGifCopy" class="btn btn-ghost btn-sm" download>Salvar cópia</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CONFIG & HISTORY -->
+      <section id="tab-history" class="tab-panel">
+        <div class="card">
+          <div class="input-top-row">
+            <h2>Configurações</h2>
+          </div>
+
+          <div class="settings-grid">
+            <div class="field">
+              <label for="setNickname">Seu apelido</label>
+              <input type="text" id="setNickname" class="input" maxlength="32" placeholder="Opcional" />
+            </div>
+
+            <div class="field">
+              <label>Tema</label>
+              <div class="theme-cards">
+                <button type="button" class="theme-chip" data-theme-pick="maomao">
+                  <img src="/static/chars/maomao_1.png" alt="" /> Maomao
+                </button>
+                <button type="button" class="theme-chip" data-theme-pick="ina">
+                  <img src="/static/chars/ina_angel.png" alt="" /> Ina'nis
+                </button>
+                <button type="button" class="theme-chip" data-theme-pick="yuno">
+                  <img src="/static/chars/yuno.png" alt="" /> Yuno
+                </button>
+                <button type="button" class="theme-chip" data-theme-pick="nangong">
+                  <img src="/static/chars/nangong.png" alt="" /> Nangong
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Pasta de downloads</label>
+              <div class="input-with-btn">
+                <input type="text" id="setDownloadDir" class="input" readonly />
+                <button id="btnPickFolder" class="btn btn-soft btn-sm">Escolher...</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="setCookiesBrowser">Cookies do navegador (posts privados)</label>
+              <select id="setCookiesBrowser" class="select">
+                <option value="none">Nenhum (públicos)</option>
+                <option value="edge">Microsoft Edge</option>
+                <option value="chrome">Google Chrome</option>
+                <option value="firefox">Firefox</option>
+                <option value="brave">Brave</option>
+                <option value="opera">Opera</option>
+              </select>
+            </div>
+
+            <div class="checkbox-stack">
+              <label class="checkbox-label">
+                <input type="checkbox" id="setConvertTwitterGif" checked />
+                <span>Converter GIFs do Twitter para .gif real</span>
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="setOrganizeBySite" />
+                <span>Separar em subpastas por site</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-16">
+            <button id="btnSaveSettings" class="btn btn-primary">Salvar</button>
+          </div>
+        </div>
+
+        <div class="section-header mt-24">
+          <h3>Histórico</h3>
+          <button id="btnClearHistory" class="btn btn-ghost btn-sm">Limpar</button>
+        </div>
+        <div id="historyContainer" class="history-list">
+          <div class="empty-state"><p>Nada no histórico ainda.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Nickname Quick Modal -->
+  <div id="nicknameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Seu apelido</h3>
+      <input type="text" id="quickNicknameInput" class="input mt-12" maxlength="32" placeholder="Como quer ser chamado(a)?" />
+      <div class="modal-actions mt-16">
+        <button id="btnCancelNickname" class="btn btn-ghost btn-sm">Cancelar</button>
+        <button id="btnConfirmNickname" class="btn btn-primary btn-sm">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Fechar">&times;</button>
+    <img id="lightboxImg" alt="Visualização" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

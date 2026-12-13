@@ -1,0 +1,22 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+
+# Dados locais e downloads pessoais (nunca subir pro GitHub!)
+data/
+downloads/
+*.log
+
+# Executável local (distribuído via Releases ou gerado pelo Instalar.bat)
+MaoDrop.exe
+BunnyDrop.exe
+
+# Pastas / arquivos antigos não usados
+midia-grab/
+static/mascot.png
+static/ina.png
+static/maomao.png
