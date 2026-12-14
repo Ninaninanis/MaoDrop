@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 from config import (
     APP_DIR,
+    BUNDLE_DIR,
     TEMP_UPLOADS_DIR,
     append_history,
     load_history,
@@ -27,7 +28,7 @@ from downloader import JOBS, get_job, list_jobs, start_download
 from gif_converter import convert_video_to_gif
 from media_utils import get_ffmpeg_exe, probe_video_info, sanitize_filename
 
-STATIC_DIR = APP_DIR / "static"
+STATIC_DIR = BUNDLE_DIR / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="MaoDrop", version="2.0.0")
@@ -165,7 +166,7 @@ def _sync_live_window_icon(theme: str) -> None:
             "yuno": "yuno_icon.ico",
             "nangong": "nangong_icon.ico",
         }
-        ico_path = APP_DIR / "assets" / ico_map.get(theme, "maomao_icon.ico")
+        ico_path = BUNDLE_DIR / "assets" / ico_map.get(theme, "maomao_icon.ico")
         if not ico_path.exists():
             return
         user32 = ctypes.windll.user32
@@ -192,24 +193,25 @@ def api_update_settings(payload: SettingsUpdate) -> dict[str, Any]:
 @app.post("/api/pick-folder")
 def api_pick_folder() -> dict[str, Any]:
     settings = load_settings()
-    initial = settings["download_dir"]
-    script = (
-        "import tkinter as tk\n"
-        "from tkinter import filedialog\n"
-        "root = tk.Tk()\n"
-        "root.withdraw()\n"
-        "root.attributes('-topmost', True)\n"
-        f"folder = filedialog.askdirectory(initialdir={initial!r}, title='Escolha a pasta de downloads')\n"
-        "root.destroy()\n"
-        "print(folder or '')\n"
+    initial = settings["download_dir"].replace("'", "''")
+    ps_script = (
+        "Add-Type -AssemblyName System.Windows.Forms; "
+        "$f = New-Object System.Windows.Forms.Form; $f.TopMost = $true; "
+        "$d = New-Object System.Windows.Forms.FolderBrowserDialog; "
+        "$d.Description = 'Escolha a pasta de downloads'; "
+        f"$d.SelectedPath = '{initial}'; "
+        "if ($d.ShowDialog($f) -eq [System.Windows.Forms.DialogResult]::OK) { Write-Output $d.SelectedPath }; "
+        "$f.Dispose()"
     )
+    creationflags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     proc = subprocess.run(
-        [sys.executable, "-c", script],
+        ["powershell", "-NoProfile", "-STA", "-Command", ps_script],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
         encoding="utf-8",
         errors="replace",
+        creationflags=creationflags,
     )
     chosen = (proc.stdout or "").strip()
     if chosen and Path(chosen).exists():

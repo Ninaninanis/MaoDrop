@@ -423,39 +423,58 @@ def _try_gallery_dl(
 
     _update_job(job_id, status="downloading", progress=25, message="Buscando fotos/galeria com gallery-dl...")
 
-    cmd = [
-        sys.executable,
-        "-m",
-        "gallery_dl",
-        "--directory",
-        str(staging),
-        "--no-mtime",
-    ]
-    if cookies_browser and cookies_browser != "none":
-        cmd += ["--cookies-from-browser", cookies_browser]
-    cmd.append(url)
-
-    creationflags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     saved: list[Path] = []
     try:
-        proc = subprocess.run(
-            cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=120,
-            creationflags=creationflags,
-        )
-        for fp in sorted(staging.rglob("*")):
-            if fp.is_file() and fp.stat().st_size > 0:
-                dest = unique_path(target_dir, fp.stem, fp.suffix or ".jpg")
-                shutil.move(str(fp), str(dest))
-                saved.append(dest)
-        if not saved and proc.returncode != 0:
-            err = (proc.stderr or proc.stdout or "").strip()
-            raise RuntimeError(err or "gallery-dl não encontrou mídias")
+        if getattr(sys, "frozen", False):
+            import gallery_dl.config as gdl_config
+            import gallery_dl.job as gdl_job
+
+            gdl_config.clear()
+            gdl_config.set(("extractor",), "base-directory", str(staging))
+            gdl_config.set(("extractor",), "directory", [])
+            gdl_config.set(("downloader",), "mtime", False)
+            if cookies_browser and cookies_browser != "none":
+                gdl_config.set(("extractor",), "cookies-from-browser", (cookies_browser,))
+            status = gdl_job.DownloadJob(url).run()
+            for fp in sorted(staging.rglob("*")):
+                if fp.is_file() and fp.stat().st_size > 0:
+                    dest = unique_path(target_dir, fp.stem, fp.suffix or ".jpg")
+                    shutil.move(str(fp), str(dest))
+                    saved.append(dest)
+            if not saved and status:
+                raise RuntimeError("gallery-dl não encontrou mídias")
+        else:
+            cmd = [
+                sys.executable,
+                "-m",
+                "gallery_dl",
+                "--directory",
+                str(staging),
+                "--no-mtime",
+            ]
+            if cookies_browser and cookies_browser != "none":
+                cmd += ["--cookies-from-browser", cookies_browser]
+            cmd.append(url)
+
+            creationflags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+            proc = subprocess.run(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=120,
+                creationflags=creationflags,
+            )
+            for fp in sorted(staging.rglob("*")):
+                if fp.is_file() and fp.stat().st_size > 0:
+                    dest = unique_path(target_dir, fp.stem, fp.suffix or ".jpg")
+                    shutil.move(str(fp), str(dest))
+                    saved.append(dest)
+            if not saved and proc.returncode != 0:
+                err = (proc.stderr or proc.stdout or "").strip()
+                raise RuntimeError(err or "gallery-dl não encontrou mídias")
     finally:
         shutil.rmtree(staging, ignore_errors=True)
 

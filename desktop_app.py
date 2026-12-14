@@ -7,7 +7,13 @@ import time
 import traceback
 from pathlib import Path
 
-APP_DIR = Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    APP_DIR = Path(sys.executable).resolve().parent
+    BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", APP_DIR))
+else:
+    APP_DIR = Path(__file__).resolve().parent
+    BUNDLE_DIR = APP_DIR
+
 DATA_DIR = APP_DIR / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 LOG_FILE = DATA_DIR / "app.log"
@@ -42,10 +48,10 @@ def get_theme_icon_path() -> Path:
         "yuno": "yuno_icon.ico",
         "nangong": "nangong_icon.ico",
     }
-    p = APP_DIR / "assets" / ico_map.get(theme, "maomao_icon.ico")
+    p = BUNDLE_DIR / "assets" / ico_map.get(theme, "maomao_icon.ico")
     if p.exists():
         return p
-    return APP_DIR / "assets" / "app_icon.ico"
+    return BUNDLE_DIR / "assets" / "app_icon.ico"
 
 
 ICON_PATH = get_theme_icon_path()
